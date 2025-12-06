@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+coverage/
+*.log
+tests/manual_verification/output.json
+tests/manual_verification/heavy.dbml
+tests/manual_verification/matrix_output/
+tests/manual_verification/*.sql
+tests/manual_verification/*.mmd
+tests/manual_verification/*.dbml
+!tests/manual_verification/complex.dbml

@@ -1,0 +1,51 @@
+Enum "order_status" {
+  "created"
+  "processing"
+  "shipped"
+  "delivered"
+  "cancelled"
+}
+
+Table "users" {
+  "id" integer [pk, increment]
+  "username" varchar(50) [unique, not null, note: 'Unique username']
+  "email" varchar(255) [unique, not null]
+  "full_name" varchar(100)
+  "created_at" timestamp [default: `now()`]
+  "country_code" char(2)
+  
+  Note: 'System users'
+}
+
+Table "orders" {
+  "id" integer [pk, increment]
+  "user_id" integer
+  "status" order_status [default: 'created']
+  "total_amount" decimal(10,2)
+  "created_at" timestamp [default: `now()`]
+  
+  Note: 'Customer orders'
+}
+
+Table "order_items" {
+  "order_id" integer
+  "product_id" integer
+  "quantity" integer [default: 1]
+  "price" decimal(10,2)
+  
+  indexes {
+    (order_id, product_id) [pk]
+  }
+}
+
+Table "products" {
+  "id" integer [pk, increment]
+  "name" varchar(200)
+  "description" text
+  "price" decimal(10,2)
+  "stock" integer [default: 0]
+}
+
+Ref: "orders"."user_id" > "users"."id" [delete: cascade]
+Ref: "order_items"."order_id" > "orders"."id" [delete: cascade]
+Ref: "order_items"."product_id" > "products"."id"

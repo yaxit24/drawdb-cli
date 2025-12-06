@@ -1,0 +1,48 @@
+Table users {
+  id integer [pk, increment]
+  username varchar(255) [not null, unique]
+  email varchar(255) [not null]
+  created_at timestamp [default: `now()`]
+
+  Note: 'This table stores user information'
+}
+
+Table posts {
+  id integer [pk, increment]
+  user_id integer [not null]
+  title varchar(255) [not null]
+  content text
+  published boolean [default: false]
+  created_at timestamp [default: `now()`]
+
+  indexes {
+    (user_id) [ name: 'posts_user_idx' ]
+    (title) [ name: 'posts_title_idx', unique ]
+  }
+}
+
+Table comments {
+  id integer [pk, increment]
+  post_id integer [not null]
+  user_id integer [not null]
+  content text [not null]
+  created_at timestamp [default: `now()`]
+}
+
+enum status {
+  draft
+  published
+  archived
+}
+
+Ref posts_user_fk {
+  posts.user_id > users.id [ delete: cascade, update: no action ]
+}
+
+Ref comments_post_fk {
+  comments.post_id > posts.id [ delete: cascade, update: cascade ]
+}
+
+Ref comments_user_fk {
+  comments.user_id > users.id [ delete: no action, update: no action ]
+}

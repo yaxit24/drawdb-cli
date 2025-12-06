@@ -1,0 +1,54 @@
+{
+    "name": "drawdb-cli",
+    "version": "1.0.0",
+    "description": "CLI tool to convert between database schema formats: DBML, JSON, PostgreSQL, MySQL, SQLite, MariaDB, MSSQL, and Mermaid ER diagrams",
+    "type": "module",
+    "main": "src/index.js",
+    "exports": {
+        ".": "./src/index.js"
+    },
+    "bin": {
+        "drawdb-cli": "./bin/drawdb-cli.js"
+    },
+    "files": [
+        "bin/",
+        "src/",
+        "README.md"
+    ],
+    "scripts": {
+        "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+        "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage"
+    },
+    "keywords": [
+        "database",
+        "schema",
+        "diagram",
+        "sql",
+        "dbml",
+        "postgresql",
+        "mysql",
+        "sqlite",
+        "mariadb",
+        "mssql",
+        "mermaid",
+        "drawdb",
+        "cli",
+        "converter",
+        "erd",
+        "entity-relationship"
+    ],
+    "author": "",
+    "license": "MIT",
+    "engines": {
+        "node": ">=18.0.0"
+    },
+    "dependencies": {
+        "@dbml/core": "^3.13.9",
+        "commander": "^14.0.2",
+        "nanoid": "^5.1.5",
+        "node-sql-parser": "^5.3.13"
+    },
+    "devDependencies": {
+        "jest": "^29.7.0"
+    }
+}
